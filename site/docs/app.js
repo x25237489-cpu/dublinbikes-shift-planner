@@ -32,10 +32,10 @@
     for (const row of ordered) {
       const tr = document.createElement('tr');
       const station = cell(tr, row.name || `Station ${row.station_id}`); addText(station, 'small', `#${row.station_id} · ${row.valid_days_2025 ?? '—'} valid days`);
-      cell(tr, row.excluded_reason ? 'Unavailable' : `${row.bikes} / ${row.docks}`);
-      cell(tr, row.excluded_reason ? '—' : `${percent(row.low_bike_share_pct)} (${fmt.format(row.low_bike_snapshots)}/${fmt.format(row.historical_snapshots)})`);
-      cell(tr, row.excluded_reason ? '—' : `${percent(row.low_dock_share_pct)} (${fmt.format(row.low_dock_snapshots)}/${fmt.format(row.historical_snapshots)})`);
-      cell(tr, row.excluded_reason ? '—' : `${row.target_min_bikes}–${row.target_max_bikes}`);
+      cell(tr, Number.isFinite(row.bikes) && Number.isFinite(row.docks) ? `${row.bikes} / ${row.docks}` : 'Unavailable');
+      cell(tr, Number.isFinite(row.historical_snapshots) ? `${percent(row.low_bike_share_pct)} (${fmt.format(row.low_bike_snapshots)}/${fmt.format(row.historical_snapshots)})` : '—');
+      cell(tr, Number.isFinite(row.historical_snapshots) ? `${percent(row.low_dock_share_pct)} (${fmt.format(row.low_dock_snapshots)}/${fmt.format(row.historical_snapshots)})` : '—');
+      cell(tr, Number.isFinite(row.target_min_bikes) && Number.isFinite(row.target_max_bikes) ? `${row.target_min_bikes}–${row.target_max_bikes}` : '—');
       const moveCell = document.createElement('td'); tr.append(moveCell); const r = role(row);
       const moveText = r === 'receive' ? `Receive ${row.assigned_delivery}` : r === 'release' ? `Release ${row.assigned_pickup}` : r === 'excluded' ? 'Excluded' : 'No move';
       addText(moveCell, 'span', moveText, `chip ${r}`);
