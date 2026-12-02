@@ -1,0 +1,36 @@
+{
+  "61|nonwinter_all": {
+    "valid_snapshots": 42102,
+    "low_bike_snapshots": 33743,
+    "low_dock_snapshots": 1,
+    "low_bike_pct": 80.14583630231343,
+    "low_dock_pct": 0.0023751840767659493
+  },
+  "90|weekday_recorded_17_19": {
+    "valid_snapshots": 5197,
+    "low_bike_snapshots": 4318,
+    "low_dock_snapshots": 0,
+    "low_bike_pct": 83.08639599769097,
+    "low_dock_pct": 0
+  },
+  "90|weekday_recorded_07_09": {
+    "valid_snapshots": 5913,
+    "low_bike_snapshots": 117,
+    "low_dock_snapshots": 1856,
+    "low_bike_pct": 1.97869101978691,
+    "low_dock_pct": 31.388466091662437
+  },
+  "100|nonwinter_all": {
+    "valid_snapshots": 49367,
+    "low_bike_snapshots": 6564,
+    "low_dock_snapshots": 21136,
+    "low_bike_pct": 13.29633155751818,
+    "low_dock_pct": 42.814025563635624
+  },
+  "prediction_checks": {
+    "station_61_nonwinter_low_bike_above_60pct": true,
+    "station_100_nonwinter_low_dock_above_30pct": true,
+    "station_90_evening_minus_morning_at_least_40pp": true,
+    "station_90_evening_minus_morning_pp": 81.10770497790406
+  }
+}

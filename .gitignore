@@ -1,0 +1,8 @@
+# Raw public data is reproducible from the download script and source manifest.
+data/raw/dublinbikes_2025/*.csv
+data/raw/dublinbikes_2025/*.part
+
+# Keep credentials and local environment files out of a future repository.
+.env
+.env.*
+*.key

@@ -1,0 +1,9 @@
+name = "dublinbikes-shift-planner-api"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+SHEET_ID = "16_b0PYkYEKXp2NC_4J-c8pPQKz0Bth6n8BjEj1XvxCk"
+ALLOWED_ORIGIN = "https://x25237489-cpu.github.io"
+OPENAI_MODEL = "gpt-6-luna"

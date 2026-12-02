@@ -1,0 +1,118 @@
+{
+  "snapshot_capture_utc": "2026-12-02T21:17:29Z",
+  "inputs": "Captured Smart Dublin GeoJSON; hypothetical shift limit and station caps; source-recorded winter weekday 21:00 bin",
+  "baseline": {
+    "requested": 14,
+    "offered": 24,
+    "moves": 12,
+    "receiver_order": [
+      "89",
+      "61",
+      "65",
+      "90"
+    ],
+    "donor_order": [
+      "100",
+      "86",
+      "93",
+      "10"
+    ],
+    "transfers": [
+      {
+        "from_station_id": "100",
+        "to_station_id": "89",
+        "bikes": 5
+      },
+      {
+        "from_station_id": "86",
+        "to_station_id": "61",
+        "bikes": 5
+      },
+      {
+        "from_station_id": "86",
+        "to_station_id": "65",
+        "bikes": 1
+      },
+      {
+        "from_station_id": "86",
+        "to_station_id": "90",
+        "bikes": 1
+      }
+    ],
+    "aging_stations": [
+      "61",
+      "86",
+      "100"
+    ]
+  },
+  "limit_four": {
+    "moves": 4,
+    "transfers": [
+      {
+        "from_station_id": "100",
+        "to_station_id": "89",
+        "bikes": 4
+      }
+    ]
+  },
+  "rehearsal_station_89_12_bikes_28_docks": {
+    "moves": 9,
+    "transfers": [
+      {
+        "from_station_id": "100",
+        "to_station_id": "61",
+        "bikes": 5
+      },
+      {
+        "from_station_id": "86",
+        "to_station_id": "65",
+        "bikes": 1
+      },
+      {
+        "from_station_id": "86",
+        "to_station_id": "90",
+        "bikes": 3
+      }
+    ]
+  },
+  "stale_station_100": {
+    "moves": 12,
+    "excluded_reason": "stale or future-dated live reading",
+    "transfers": [
+      {
+        "from_station_id": "86",
+        "to_station_id": "89",
+        "bikes": 5
+      },
+      {
+        "from_station_id": "86",
+        "to_station_id": "61",
+        "bikes": 3
+      },
+      {
+        "from_station_id": "93",
+        "to_station_id": "61",
+        "bikes": 2
+      },
+      {
+        "from_station_id": "93",
+        "to_station_id": "65",
+        "bikes": 1
+      },
+      {
+        "from_station_id": "93",
+        "to_station_id": "90",
+        "bikes": 1
+      }
+    ]
+  },
+  "hold_station_100": {
+    "moves": 12,
+    "excluded_reason": "disabled or dispatcher hold"
+  },
+  "incomplete_override_station_89": {
+    "excluded_reason": "incomplete rehearsal override pair"
+  },
+  "duplicate_id": "Rejected before calculation",
+  "assertions": "All cases balanced and within shift, station cap and bike/dock capacity. Donors retain the judged bike reserve; recipients retain the judged free-dock reserve. Partial moves can leave a shortage and must display it. Expected priorities and overrides matched."
+}

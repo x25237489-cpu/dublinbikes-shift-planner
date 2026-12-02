@@ -16,8 +16,8 @@ The analysis and deterministic decision policy are complete. The public website 
 
 ## Files
 
-- [`docs/`](docs/) — GitHub Pages frontend.
-- [`worker/`](worker/) — Cloudflare Worker, deterministic policy, compact 2025 summary, and deployment notes.
+- [`site/docs/`](site/docs/) — GitHub Pages frontend.
+- [`site/worker/`](site/worker/) — Cloudflare Worker, deterministic policy, compact 2025 summary, and deployment notes.
 - [`scripts/`](scripts/) — download, preparation, analysis, sensitivity, policy validation, and Worker tests.
 - [`data/processed/`](data/processed/) — selected reproducible summary outputs. The raw monthly CSVs are excluded; download them from [Smart Dublin](https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab) using the supplied script.
 - [`DECISION_POLICY.md`](DECISION_POLICY.md) — the operational rules and tie-breaks.
@@ -26,4 +26,3 @@ The analysis and deterministic decision policy are complete. The public website 
 ## Sources
 
 [2025 historical station status](https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab) · [Current station feed](https://data.smartdublin.ie/dublinbikes-api/bikes/dublin_bikes/current/stations.geojson) · [Hypothetical controls Sheet](https://docs.google.com/spreadsheets/d/16_b0PYkYEKXp2NC_4J-c8pPQKz0Bth6n8BjEj1XvxCk/edit)
-

@@ -1,0 +1,26 @@
+{
+  "source": "All 2025 valid station-status snapshots; station-season-day-type-recorded-hour bins",
+  "coverage_screen": "Matched to 2026-12-02 live audit snapshot by station_id, name and capacity; >=350 valid days and >=50000 valid snapshots in 2025; >=100 valid snapshots per bin",
+  "near_low_definition": "Available bikes or free docks <=10% of reported capacity; 10% is analyst judgement",
+  "percentile_rule": "Equal weight per eligible station-time bin; nearest-rank 75th and 90th percentiles. Choosing these percentiles is a policy judgement; their numerical values are data-derived.",
+  "eligible_stations": 110,
+  "eligible_bins": 21120,
+  "high_risk_at_or_above_pct": {
+    "low_bikes": 43.627450980392155,
+    "low_free_docks": 11.11111111111111
+  },
+  "critical_risk_at_or_above_pct": {
+    "low_bikes": 63.48039215686274,
+    "low_free_docks": 29.835082458770614
+  },
+  "pilot_station_ids": [
+    "10",
+    "61",
+    "65",
+    "86",
+    "89",
+    "90",
+    "93",
+    "100"
+  ]
+}

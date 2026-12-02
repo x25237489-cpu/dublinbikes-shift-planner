@@ -1,0 +1,122 @@
+[
+    {
+        "month":  "2025-01",
+        "resource_id":  "3b10f5a3-58f0-4fa6-9210-ae950a185ab8",
+        "filename":  "dublin-bikes_station_status_012025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/3b10f5a3-58f0-4fa6-9210-ae950a185ab8/download/dublin-bikes_station_status_012025.csv",
+        "catalog_size_bytes":  78970209,
+        "downloaded_size_bytes":  78970209,
+        "sha256":  "73a3ce2fb59edf9d75bd77f0733b5208335755380a75376c24137b264ffab0a1",
+        "checked_utc":  "2026-12-02T14:01:23.2439067Z"
+    },
+    {
+        "month":  "2025-02",
+        "resource_id":  "2bac02ee-d480-48d5-bece-b3968fb74c30",
+        "filename":  "dublin-bikes_station_status_022025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/2bac02ee-d480-48d5-bece-b3968fb74c30/download/dublin-bikes_station_status_022025.csv",
+        "catalog_size_bytes":  71068955,
+        "downloaded_size_bytes":  71068955,
+        "sha256":  "08467a97eee6af56fc00f1289852b2b22c9dde893c067cfcc517b7571a344117",
+        "checked_utc":  "2026-12-02T14:01:43.8478863Z"
+    },
+    {
+        "month":  "2025-03",
+        "resource_id":  "ef819959-8183-45d4-a0bb-8027cf8f0876",
+        "filename":  "dublin-bikes_station_status_032025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/ef819959-8183-45d4-a0bb-8027cf8f0876/download/dublin-bikes_station_status_032025.csv",
+        "catalog_size_bytes":  81647804,
+        "downloaded_size_bytes":  81647804,
+        "sha256":  "d0641afa4f9adbc1b2c29bc388a220a967f8a607d8bb42bc800b35f90c25b91d",
+        "checked_utc":  "2026-12-02T14:02:05.5089132Z"
+    },
+    {
+        "month":  "2025-04",
+        "resource_id":  "ab8604b5-9fe4-4e7b-b112-6ebacdfd039d",
+        "filename":  "dublin-bikes_station_status_042025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/ab8604b5-9fe4-4e7b-b112-6ebacdfd039d/download/dublin-bikes_station_status_042025.csv",
+        "catalog_size_bytes":  79291801,
+        "downloaded_size_bytes":  79291801,
+        "sha256":  "9144a715d5ce1b0c60b2fbfc140a99a490b5d2db9ac2849663d95cf11687d006",
+        "checked_utc":  "2026-12-02T14:02:48.5939598Z"
+    },
+    {
+        "month":  "2025-05",
+        "resource_id":  "b67b71f3-311e-4206-aed1-ce0c958947c9",
+        "filename":  "dublin-bikes_station_status_052025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/b67b71f3-311e-4206-aed1-ce0c958947c9/download/dublin-bikes_station_status_052025.csv",
+        "catalog_size_bytes":  83066881,
+        "downloaded_size_bytes":  83066881,
+        "sha256":  "e13ac6a1e9cc30b6a7042c5eb921eb720f4445cebb1252c6cb92c836edf61f8e",
+        "checked_utc":  "2026-12-02T14:03:30.6377267Z"
+    },
+    {
+        "month":  "2025-06",
+        "resource_id":  "11fd116e-760a-4237-9bcf-abbace46a32a",
+        "filename":  "dublin-bikes_station_status_062025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/11fd116e-760a-4237-9bcf-abbace46a32a/download/dublin-bikes_station_status_062025.csv",
+        "catalog_size_bytes":  78735956,
+        "downloaded_size_bytes":  78735956,
+        "sha256":  "52d7366eb50d19f21f320dd621a91be77fb028f60137b7c81d5663896596bf18",
+        "checked_utc":  "2026-12-02T14:03:54.9366610Z"
+    },
+    {
+        "month":  "2025-07",
+        "resource_id":  "5b5afbcc-61e0-48d0-870e-a22df2ea4793",
+        "filename":  "dublin-bikes_station_status_072025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/5b5afbcc-61e0-48d0-870e-a22df2ea4793/download/dublin-bikes_station_status_072025.csv",
+        "catalog_size_bytes":  77982615,
+        "downloaded_size_bytes":  77982615,
+        "sha256":  "3ca6c881ca4b0a87f9b0c98d2cddfe18586582366c25c83b734a4f6013620313",
+        "checked_utc":  "2026-12-02T14:04:24.4322056Z"
+    },
+    {
+        "month":  "2025-08",
+        "resource_id":  "1cb1e957-3600-4cfc-abf7-6d5749108d4e",
+        "filename":  "dublin-bikes_station_status_082025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/1cb1e957-3600-4cfc-abf7-6d5749108d4e/download/dublin-bikes_station_status_082025.csv",
+        "catalog_size_bytes":  82899289,
+        "downloaded_size_bytes":  82899289,
+        "sha256":  "577b857fdd48cc87d76b58407de90e59d6d322da3c0dbed7b0d325557b216468",
+        "checked_utc":  "2026-12-02T14:04:52.0868849Z"
+    },
+    {
+        "month":  "2025-09",
+        "resource_id":  "921175fc-4182-4616-b981-35da50dacea1",
+        "filename":  "dublin-bikes_station_status_092025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/921175fc-4182-4616-b981-35da50dacea1/download/dublin-bikes_station_status_092025.csv",
+        "catalog_size_bytes":  80796137,
+        "downloaded_size_bytes":  80796137,
+        "sha256":  "89e71124ba152ad0b12a5709fc36f9440ec39893e27cca79fabd62bb6dee5afe",
+        "checked_utc":  "2026-12-02T14:05:25.8682990Z"
+    },
+    {
+        "month":  "2025-10",
+        "resource_id":  "c9556189-9df4-4391-a0c4-18c3b8bc9f54",
+        "filename":  "dublin-bikes_station_status_102025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/c9556189-9df4-4391-a0c4-18c3b8bc9f54/download/dublin-bikes_station_status_102025.csv",
+        "catalog_size_bytes":  83263216,
+        "downloaded_size_bytes":  83263216,
+        "sha256":  "108588dccfd989d96956b27ce8ce3e38b36e5907350a5c8e5e3785a9fdf2fc5c",
+        "checked_utc":  "2026-12-02T14:05:47.5482140Z"
+    },
+    {
+        "month":  "2025-11",
+        "resource_id":  "e432e75f-ad0d-44ff-8e09-2a5ab88972e5",
+        "filename":  "dublin-bikes_station_status_112025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/e432e75f-ad0d-44ff-8e09-2a5ab88972e5/download/dublin-bikes_station_status_112025.csv",
+        "catalog_size_bytes":  79642886,
+        "downloaded_size_bytes":  79642886,
+        "sha256":  "3244549f066e4b0dd40af07a678b060a2b314ae39c3be77094f448305d991cac",
+        "checked_utc":  "2026-12-02T14:06:10.2966401Z"
+    },
+    {
+        "month":  "2025-12",
+        "resource_id":  "89b9cc0c-e1da-4993-ba99-b64c70953d4e",
+        "filename":  "dublin-bikes_station_status_122025.csv",
+        "source_url":  "https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab/resource/89b9cc0c-e1da-4993-ba99-b64c70953d4e/download/dublin-bikes_station_status_122025.csv",
+        "catalog_size_bytes":  79760905,
+        "downloaded_size_bytes":  79760905,
+        "sha256":  "0f531ee96766a7e46d73d7b4f810acd744ed6893dd2ea61be77b409b579b436c",
+        "checked_utc":  "2026-12-02T14:06:41.0622219Z"
+    }
+]
