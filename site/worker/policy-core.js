@@ -21,16 +21,36 @@ export function evaluateDecisionPolicy({ liveFeatures, sheetRows, shiftMoveLimit
     const control = sheet.get(id);
     const history = stationHistory[id];
     const bin = historicalBins[`${id}|${lookup}`];
-    const row = { station_id: id, name: current?.name ?? history?.name ?? '', excluded_reason: null, assigned_pickup: 0, assigned_delivery: 0 };
+    const observedAge = nowEpochSeconds - Number(current?.last_reported);
+    const row = {
+      station_id: id, name: current?.name ?? history?.name ?? '', excluded_reason: null,
+      assigned_pickup: 0, assigned_delivery: 0,
+      capacity: current ? Number(current.capacity) : null,
+      bikes: current ? Number(current.num_bikes_available) : null,
+      docks: current ? Number(current.num_docks_available) : null,
+      longitude: Array.isArray(current?.coordinates) ? Number(current.coordinates[0]) : null,
+      latitude: Array.isArray(current?.coordinates) ? Number(current.coordinates[1]) : null,
+      last_reported: current ? Number(current.last_reported) : null,
+      age_seconds: Number.isFinite(observedAge) ? observedAge : null,
+      freshness: Number.isFinite(observedAge) ? observedAge > 300 ? 'aging-review' : 'fresh' : 'unknown',
+      valid_days_2025: history?.validDays ?? null,
+    };
+    if (bin) {
+      const [n, lowBikeN, lowDockN, , median, , low, high] = bin;
+      Object.assign(row, {
+        historical_snapshots: n, low_bike_snapshots: lowBikeN, low_dock_snapshots: lowDockN,
+        low_bike_share_pct: n ? 100 * lowBikeN / n : null,
+        low_dock_share_pct: n ? 100 * lowDockN / n : null,
+        historical_median_bikes: median, target_min_bikes: low, target_max_bikes: high,
+      });
+    }
     stations.push(row);
     if (!current || !control || !history || !bin) { row.excluded_reason = 'missing live, Sheet or historical input'; continue; }
     if (control.enabled !== true || control.dispatcher_hold === true) { row.excluded_reason = 'disabled or dispatcher hold'; continue; }
     const capacity = Number(current.capacity);
     if (current.name !== history.name || control.name !== history.name || capacity !== history.capacity || capacity !== bin[3]) { row.excluded_reason = 'station identity or capacity mismatch'; continue; }
     if (current.is_installed !== true || current.is_renting !== true || current.is_returning !== true) { row.excluded_reason = 'station not fully operating'; continue; }
-    const ageSeconds = nowEpochSeconds - Number(current.last_reported);
-    row.last_reported = Number(current.last_reported);
-    row.age_seconds = ageSeconds;
+    const ageSeconds = observedAge;
     if (!Number.isFinite(ageSeconds) || ageSeconds > 900 || ageSeconds < -120) { row.excluded_reason = 'stale or future-dated live reading'; continue; }
     row.freshness = ageSeconds > 300 ? 'aging-review' : 'fresh';
     const maxPickup = Number(control.max_pickup);
@@ -60,8 +80,6 @@ export function evaluateDecisionPolicy({ liveFeatures, sheetRows, shiftMoveLimit
     if (request && offer) throw new Error(`Station both receives and releases: ${id}`);
     Object.assign(row, {
       capacity, bikes, docks, note: String(control.note ?? ''), historical_snapshots: n,
-      longitude: Array.isArray(current.coordinates) ? Number(current.coordinates[0]) : null,
-      latitude: Array.isArray(current.coordinates) ? Number(current.coordinates[1]) : null,
       low_bike_snapshots: lowBikeN, low_bike_share_pct: lowBikeShare, bike_risk: bikeRisk,
       low_dock_snapshots: lowDockN, low_dock_share_pct: lowDockShare, dock_risk: dockRisk,
       historical_median_bikes: median, target_min_bikes: low, target_max_bikes: high,
