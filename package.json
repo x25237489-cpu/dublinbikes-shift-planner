@@ -1,0 +1,9 @@
+{
+  "name": "dublinbikes-shift-planner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node site/render/server.mjs",
+    "test": "node scripts/validateDecisionPolicy.mjs && node scripts/testWorker.mjs"
+  }
+}
