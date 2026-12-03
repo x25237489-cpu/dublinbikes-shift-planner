@@ -56,10 +56,18 @@
     const project = row => ({ x: 35 + (row.longitude - minX) / (maxX - minX) * 470, y: 222 - (row.latitude - minY) / (maxY - minY) * 194 });
     for (let i = 0; i < 5; i++) { const line = document.createElementNS(ns, 'line'); line.setAttribute('x1', 18); line.setAttribute('x2', 522); line.setAttribute('y1', 25 + i * 50); line.setAttribute('y2', 25 + i * 50); line.setAttribute('stroke', '#dce8e4'); svg.append(line); }
     const colors = { receive: '#148c6f', release: '#d88b3b', none: '#64808c', excluded: '#b36964' };
+    // The three Heuston-area stations have nearly overlapping coordinates.
+    // Keep their markers at the feed positions but separate their ID labels.
+    const labelLayout = {
+      '86': { dx: 12, dy: -12 },
+      '93': { dx: -13, dy: 4, anchor: 'end' },
+      '100': { dx: 12, dy: 20 },
+    };
     for (const row of points) {
       const { x, y } = project(row);
       const circle = document.createElementNS(ns, 'circle'); circle.setAttribute('cx', x); circle.setAttribute('cy', y); circle.setAttribute('r', 9); circle.setAttribute('fill', colors[role(row)]); circle.setAttribute('stroke', '#fff'); circle.setAttribute('stroke-width', 3); svg.append(circle);
-      const label = document.createElementNS(ns, 'text'); label.setAttribute('x', x + 12); label.setAttribute('y', y + 4); label.setAttribute('font-size', 11); label.setAttribute('font-weight', 800); label.setAttribute('fill', '#294a56'); label.textContent = row.station_id; svg.append(label);
+      const layout = labelLayout[row.station_id] ?? { dx: 12, dy: 4 };
+      const label = document.createElementNS(ns, 'text'); label.setAttribute('x', x + layout.dx); label.setAttribute('y', y + layout.dy); label.setAttribute('text-anchor', layout.anchor ?? 'start'); label.setAttribute('font-size', 11); label.setAttribute('font-weight', 800); label.setAttribute('fill', '#294a56'); label.textContent = row.station_id; svg.append(label);
     }
     root.append(svg);
   }
