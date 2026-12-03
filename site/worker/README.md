@@ -2,6 +2,8 @@
 
 This Worker reads the public Google Sheet and Smart Dublin GeoJSON **on every question**, runs the deterministic Decision Policy, and asks OpenAI to explain its checked result. `OPENAI_API_KEY` belongs in a Worker secret. It must not be added to this repository, the Sheet or the GitHub Pages site.
 
+For Cloudflare Builds connected to this repository, set **Root directory** to `site/worker`, leave **Build command** blank, and set **Deploy command** to `npx wrangler deploy`. The Worker name in `wrangler.toml` is `dublinbikes-shift-planner`, matching the Cloudflare project. Keep the API key under **Settings → Runtime variables and secrets → Production**, with **Secret** enabled; a build-only secret is not available to the running Worker.
+
 1. Make the [Sheet](https://docs.google.com/spreadsheets/d/16_b0PYkYEKXp2NC_4J-c8pPQKz0Bth6n8BjEj1XvxCk/edit) publicly readable, with edit access retained by the owner. Verify both CSV URLs work without signing in:
    - `https://docs.google.com/spreadsheets/d/16_b0PYkYEKXp2NC_4J-c8pPQKz0Bth6n8BjEj1XvxCk/export?format=csv&gid=0`
    - `https://docs.google.com/spreadsheets/d/16_b0PYkYEKXp2NC_4J-c8pPQKz0Bth6n8BjEj1XvxCk/export?format=csv&gid=846943150`
