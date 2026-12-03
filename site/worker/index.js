@@ -126,11 +126,12 @@ export async function handleRequest(request, env, services = {}) {
   const result = { question, checked_at_utc: new Date(now()).toISOString(), historical_source: HISTORICAL_URL, live_source: LIVE_URL, sheet_url: `https://docs.google.com/spreadsheets/d/${env.SHEET_ID}/edit`, plan, historical_facts: historicalFacts, ai: { status: 'unavailable', text: null, model: env.OPENAI_MODEL ?? 'gpt-6-luna', usage: null } };
   if (env.OPENAI_API_KEY) {
     try {
-      const aiResponse = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: env.OPENAI_MODEL ?? 'gpt-6-luna', store: false, max_output_tokens: 300, instructions: 'You explain a deterministic Dublinbikes shift-plan calculation. Answer the user question only from the supplied checked plan and historical facts. Do not invent demand, lost journeys, routes, costs, or causal benefits. Do not alter move quantities. If the question is not supported by these facts, say so plainly. Keep the answer under 110 words.', input: JSON.stringify({ question, plan, historical_facts: historicalFacts }) }) });
+      const aiResponse = await fetcher('https://api.openai.com/v1/responses', { method: 'POST', headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: env.OPENAI_MODEL ?? 'gpt-6-luna', store: false, reasoning: { effort: 'none' }, max_output_tokens: 300, instructions: 'You explain a deterministic Dublinbikes shift-plan calculation. Answer the user question only from the supplied checked plan and historical facts. Do not invent demand, lost journeys, routes, costs, or causal benefits. Do not alter move quantities. If the question is not supported by these facts, say so plainly. Keep the answer under 110 words.', input: JSON.stringify({ question, plan, historical_facts: historicalFacts }) }) });
       if (!aiResponse.ok) throw new Error(`OpenAI returned ${aiResponse.status}`);
       const aiJson = await aiResponse.json();
+      if (aiJson.status === 'incomplete') throw new Error(`OpenAI response incomplete: ${aiJson.incomplete_details?.reason ?? 'unknown reason'}`);
       const text = extractText(aiJson);
-      if (!text) throw new Error('OpenAI returned no text');
+      if (text.length < 20) throw new Error('OpenAI returned no usable explanation');
       result.ai = { status: 'answered', text, model: aiJson.model ?? env.OPENAI_MODEL ?? 'gpt-6-luna', usage: aiJson.usage ?? null };
     } catch (error) { result.ai = { status: 'error', text: null, model: env.OPENAI_MODEL ?? 'gpt-6-luna', usage: null, error: String(error.message ?? error) }; }
   }
