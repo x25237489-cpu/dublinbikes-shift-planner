@@ -81,7 +81,7 @@
     $('metric-moves').textContent = fmt.format(plan.moves); $('metric-limit').textContent = fmt.format(plan.shift_move_limit);
     $('metric-pickups').textContent = fmt.format(plan.pickups); $('metric-deliveries').textContent = fmt.format(plan.deliveries);
     $('metric-review').textContent = fmt.format(plan.stations.filter(row => row.excluded_reason || row.freshness === 'aging-review' || row.note).length);
-    $('ai-answer').textContent = data.ai.status === 'answered' ? data.ai.text : data.ai.status === 'error' ? 'The checked plan is available. The AI explanation returned an error; review the calculated figures below.' : 'The checked plan is available. An AI explanation has not been configured on the server.';
+    $('ai-answer').textContent = data.ai.status === 'answered' ? data.ai.text.replace(/\*\*/g, '') : data.ai.status === 'error' ? 'The checked plan is available. The AI explanation returned an error; review the calculated figures below.' : 'The checked plan is available. An AI explanation has not been configured on the server.';
     $('ai-meta').textContent = data.ai.status === 'answered' ? `${data.ai.model} · ${data.ai.usage ? `${data.ai.usage.input_tokens ?? 0} input / ${data.ai.usage.output_tokens ?? 0} output tokens` : 'Token use unavailable'}` : data.ai.status === 'error' ? data.ai.error : '';
     renderTransfers(plan); renderStations(plan); renderMap(plan);
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
