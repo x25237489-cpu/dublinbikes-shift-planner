@@ -26,6 +26,10 @@ The hero is a visual illustration. Analysis claims continue to come from the cit
 
 ## Second pass: pilot station output
 
+## Selected direction: Dublin transport
+
+The user selected a premium Dublin transport direction. Added a prominent Leaflet map using live station coordinates and OpenStreetMap streets, a compact selectable station directory, and one selected station inspector. Filters dim unmatched map stations and narrow the directory. Marker and directory selection reveal the same station evidence. The visual system uses deep green, lime accents, warm neutral space, sharper edges and larger editorial headings. Local desktop and 390px mobile fixture checks confirmed eight markers, eight directory entries and one visible detail card; the Above target filter produced two entries and one detail card. Local fixture screenshots omit external street tiles; production tiles are an external dependency, with a directory fallback when the map library is unavailable.
+
 After reviewing the first release, the output still gave a weak sense of priority: a small coordinate plot and a wide table made the eight stations look too similar. The revised result leads with the checked decision, move limit, balanced pickups and deliveries, then a dispatch manifest and a comparable target-gap chart. The target-gap chart uses a shared scale across all pilot stations and explicitly says that a gap alone does not authorise a transfer.
 
 Each station now has a card with current bikes, free docks, a visual target band, 2025 low-bike and low-dock exposure with snapshot denominators, coverage days, last-reported time, reading age, and any review note. Filters show stations below target, above target, or needing review. Selecting a chart row opens the corresponding card. The full audit table remains available in an expandable section.
