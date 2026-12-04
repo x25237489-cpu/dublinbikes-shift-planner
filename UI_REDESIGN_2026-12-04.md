@@ -23,3 +23,11 @@ Give the live Dublinbikes shift planner a clear visual identity while keeping th
 ## Presentation note
 
 The hero is a visual illustration. Analysis claims continue to come from the cited Smart Dublin data and the checked planner output.
+
+## Second pass: pilot station output
+
+After reviewing the first release, the output still gave a weak sense of priority: a small coordinate plot and a wide table made the eight stations look too similar. The revised result leads with the checked decision, move limit, balanced pickups and deliveries, then a dispatch manifest and a comparable target-gap chart. The target-gap chart uses a shared scale across all pilot stations and explicitly says that a gap alone does not authorise a transfer.
+
+Each station now has a card with current bikes, free docks, a visual target band, 2025 low-bike and low-dock exposure with snapshot denominators, coverage days, last-reported time, reading age, and any review note. Filters show stations below target, above target, or needing review. Selecting a chart row opens the corresponding card. The full audit table remains available in an expandable section.
+
+Verified the balanced 12-bike example and a zero-move example using local fixtures, reviewed the result at desktop and 390 CSS-pixel mobile widths, and checked that the Above target filter shows the two matching pilot stations. These fixtures are local review files under `.qa/`; they are not published as project evidence.
