@@ -12,11 +12,13 @@
   function choose(id, focus = false) {
     selected = String(id);
     for (const card of cards.children) {
+      if (!card.dataset.stationId) { card.hidden = false; continue; }
       card.hidden = card.dataset.stationId !== selected;
       if (!card.hidden) { const heading = card.querySelector('h4'); if (heading) heading.textContent = titleCase(heading.textContent); }
     }
     document.querySelectorAll('[data-directory-id]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.directoryId === selected)));
-    markers.forEach((marker, key) => { const el = marker.getElement(); if (el) el.classList.toggle('is-selected', key === selected); });
+    const visibleIds = [...cards.children].map(card => card.dataset.stationId);
+    markers.forEach((marker, key) => { marker.setOpacity(visibleIds.includes(key) ? 1 : .35); const el = marker.getElement(); if (el) el.classList.toggle('is-selected', key === selected); });
     if (focus) document.getElementById('station-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
   function refresh() {
