@@ -199,6 +199,7 @@
     currentPlan = plan;
     activeFilter = 'all';
     renderTransfers(plan); renderStations(plan); renderCards(plan); renderPressure(plan);
+    window.dispatchEvent(new CustomEvent('planner:update', { detail: plan }));
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
