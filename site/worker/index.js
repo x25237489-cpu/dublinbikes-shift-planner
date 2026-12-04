@@ -42,12 +42,19 @@ function parseCsv(text) {
 
 function parseSheet(stationsCsv, controlsCsv) {
   const stationGrid = parseCsv(stationsCsv);
-  const headerRow = stationGrid.findIndex(row => row.includes('Station ID') && row.includes('Station name'));
+  // Accept the original labels during migration and the submitted snake_case schema.
+  const normalizeHeader = value => String(value).trim().toLowerCase().replace(/\s+/g, '_');
+  const headerRow = stationGrid.findIndex(row => {
+    const names = row.map(normalizeHeader);
+    return names.includes('station_id') && names.includes('station_name');
+  });
   if (headerRow < 0) throw new Error('Pilot stations header missing');
-  const headers = stationGrid[headerRow];
+  const headers = stationGrid[headerRow].map(normalizeHeader);
   const column = name => {
-    const index = headers.indexOf(name);
+    const normalized = normalizeHeader(name);
+    const index = headers.indexOf(normalized);
     if (index < 0) throw new Error(`Missing Sheet column: ${name}`);
+    if (headers.lastIndexOf(normalized) !== index) throw new Error(`Duplicate Sheet column: ${name}`);
     return index;
   };
   const c = Object.fromEntries(['Station ID', 'Station name', 'Enabled', 'Dispatcher hold', 'Dispatcher note', 'Max pickup', 'Max delivery', 'Rehearsal bikes', 'Rehearsal free docks'].map(name => [name, column(name)]));
@@ -98,7 +105,7 @@ export async function handleRequest(request, env, services = {}) {
   const allowedOrigin = env.ALLOWED_ORIGIN ?? '';
   const corsOrigin = requestOrigin === allowedOrigin ? allowedOrigin : null;
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsOrigin ? { 'Access-Control-Allow-Origin': corsOrigin, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' } : {} });
-  if (url.pathname === '/health' && request.method === 'GET') return responseJson({ status: 'ok', policy: 'v1', ai_configured: Boolean(env.OPENAI_API_KEY) }, 200, corsOrigin);
+  if (url.pathname === '/health' && request.method === 'GET') return responseJson({ status: 'ok', policy: 'v1', sheet_schema: 'snake_case_v1', ai_configured: Boolean(env.OPENAI_API_KEY) }, 200, corsOrigin);
   if (url.pathname !== '/api/answer' || request.method !== 'POST') return responseJson({ error: 'Route not found' }, 404, corsOrigin);
   if (requestOrigin && !corsOrigin) return responseJson({ error: 'Origin not allowed' }, 403, null);
   let body;
