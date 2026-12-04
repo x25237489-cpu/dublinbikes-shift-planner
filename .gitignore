@@ -6,3 +6,12 @@ data/raw/dublinbikes_2025/*.part
 .env
 .env.*
 *.key
+
+# Temporary browser profiles and review screenshots from local deck export.
+stage6/.edge-profile*/
+stage6/.slide-previews/
+stage6/.pdf-tools/
+
+# Local visual-review screenshots and temporary browser profiles.
+.qa/
+

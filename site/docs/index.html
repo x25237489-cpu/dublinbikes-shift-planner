@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b3f">
+  <meta name="description" content="A Dublinbikes public-data case study that combines 2025 station evidence with current bike and dock readings to support dispatcher-reviewed shift plans.">
   <title>Dublinbikes shift planner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./assets/dublinbikes-riverside-hero.jpg">
+  <link rel="stylesheet" href="./style-v2.css">
   <script defer src="./config.js"></script>
   <script defer src="./app.js?v=stage4-2"></script>
 </head>
@@ -21,30 +23,26 @@
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> PUBLIC DATA CASE STUDY · DUBLIN</div>
-          <h1>Which bikes should move <em>this shift?</em></h1>
-          <p>Compare a full year of station availability with current bikes and free docks. Review a balanced transfer proposal within a stated hypothetical shift limit.</p>
-          <a class="hero-link" href="#planner">Check the shift plan <span aria-hidden="true">↗</span></a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">DUBLIN CITY · PUBLIC-DATA CASE STUDY</div>
+          <h1 id="hero-title">Which bikes should move <em>this shift?</em></h1>
+          <p>One year of station evidence meets today's bike and dock readings. See a balanced transfer proposal for eight pilot stations, within a clearly hypothetical shift limit.</p>
+          <div class="hero-actions"><a class="hero-link" href="#planner">Check this shift</a><a class="hero-secondary" href="#evidence">See the 2025 evidence</a></div>
         </div>
-        <div class="hero-panel" aria-label="How this tool works">
-          <div class="panel-kicker">THE DECISION, IN THREE STEPS</div>
-          <div class="step"><span>01</span><div><strong>Read the stations</strong><small>Current status and dispatcher controls</small></div></div>
-          <div class="step"><span>02</span><div><strong>Apply the policy</strong><small>2025 risk, target bands and bike limit</small></div></div>
-          <div class="step"><span>03</span><div><strong>Review the proposal</strong><small>Equal pickups and deliveries; human approval</small></div></div>
-          <div class="panel-foot">Availability snapshots indicate exposure. They do not measure lost journeys.</div>
-        </div>
+        <span class="hero-image-note">Illustrative Dublin cycling scene</span>
       </div>
     </section>
+
+    <div class="process-wrap"><div class="container process-band" aria-label="How the planner works"><div class="process-intro"><span class="section-label">HOW IT WORKS</span><strong>Evidence to decision</strong></div><div class="process-step"><span class="process-symbol" aria-hidden="true">1</span><div><strong>Read current stations</strong><span>Bike and dock counts, age and controls</span></div></div><div class="process-step"><span class="process-symbol" aria-hidden="true">2</span><div><strong>Apply fixed rules</strong><span>2025 target bands and shift capacity</span></div></div><div class="process-step"><span class="process-symbol" aria-hidden="true">3</span><div><strong>Review balanced moves</strong><span>A dispatcher approves any action</span></div></div></div></div>
 
     <section id="planner" class="planner-section container">
       <div class="section-heading"><div><span class="section-label">01 / THE PLANNER</span><h2>Ask a shift question</h2></div><p>Each question refreshes the Sheet and station feed. Recommendations are calculated by fixed rules before AI explains them.</p></div>
       <div class="question-card">
         <form id="question-form">
           <label for="question">Your question</label>
-          <div class="question-row"><input id="question" name="question" maxlength="300" required value="Should the dispatcher review a bike-transfer plan now?" autocomplete="off"><button id="ask-button" type="submit">Check plan <span aria-hidden="true">→</span></button></div>
+          <div class="question-row"><input id="question" name="question" maxlength="300" required value="Should the dispatcher review a bike-transfer plan now?" autocomplete="off"><button id="ask-button" type="submit">Check plan</button></div>
         </form>
         <div class="suggestions" aria-label="Example questions"><span>Try:</span><button type="button" data-question="Should the dispatcher review a bike-transfer plan now?">Plan this shift</button><button type="button" data-question="How does Benson Street's weekday evening low-bike exposure compare with morning?">Benson Street pattern</button><button type="button" data-question="Why was York Street West removed from history-based priority?">Misleading raw count</button><button type="button" data-question="How do autumn and winter low-bike shares compare?">Season comparison</button></div>
         <p id="status" class="status" role="status" aria-live="polite">Enter a question to check the latest available readings.</p>
@@ -60,10 +58,10 @@
       </div>
     </section>
 
-    <section id="evidence" class="evidence-section"><div class="container"><div class="section-heading"><div><span class="section-label">02 / THE EVIDENCE</span><h2>What the 2025 records show</h2></div><p>All twelve published monthly files were analysed. The percentages below use valid station snapshots as their denominator.</p></div><div class="evidence-grid"><article class="evidence-card"><span class="evidence-index">01</span><h3>7.31 million</h3><p>valid snapshots after preparation, from 7.38 million raw station records.</p></article><article class="evidence-card"><span class="evidence-index">02</span><h3>4.0% → 80.8%</h3><p>Benson Street low-bike exposure from recorded weekday morning to evening.</p></article><article class="evidence-card"><span class="evidence-index">03</span><h3>0 valid</h3><p>York Street West snapshots after excluding unusable both-zero readings.</p></article></div></div></section>
+    <section id="evidence" class="evidence-section"><div class="container"><div class="section-heading"><div><span class="section-label">02 / THE EVIDENCE</span><h2>What the 2025 records show</h2></div><p>All twelve published monthly files were analysed. The percentages below use valid station snapshots as their denominator.</p></div><div class="evidence-grid"><article class="evidence-card"><span class="evidence-index">FULL-YEAR COVERAGE</span><h3>7.31 million</h3><p>valid snapshots after preparation, from 7.38 million raw station records.</p></article><article class="evidence-card"><span class="evidence-index">TIME WINDOW MATTERS</span><h3>4.0% <span class="evidence-arrow" aria-hidden="true">to</span> 80.8%</h3><p>Benson Street low-bike exposure from recorded weekday morning to evening.</p></article><article class="evidence-card"><span class="evidence-index">QUALITY SCREEN</span><h3>0 valid</h3><p>York Street West snapshots after excluding unusable both-zero readings.</p></article></div></div></section>
 
     <section id="method" class="method-section container"><div class="section-heading"><div><span class="section-label">03 / HOW TO READ THIS</span><h2>Defined limits, visible sources</h2></div></div><div class="method-grid"><div><h3>Historical measure</h3><p>Near empty means bikes or free docks at or below 10% of station capacity. The 10% definition and target safety margin are stated judgements. Historical risk labels use the 2025 distribution of comparable station and time windows.</p></div><div><h3>Current decision</h3><p>The plan uses fresh station readings, dispatcher controls and a hypothetical bike-move limit. Pickups must equal deliveries. Aging and excluded stations remain visible for review.</p></div><div><h3>Time and uncertainty</h3><p>Historical timestamps do not state a time zone. Clock-hour findings are labelled source-recorded; UTC matching is provisional. Availability exposure cannot establish missed demand or the effect of redistribution.</p></div></div><div class="source-links"><a href="https://data.smartdublin.ie/dataset/33ec9fe2-4957-4e9a-ab55-c5e917c7a9ab" target="_blank" rel="noopener">2025 data source ↗</a><a href="https://data.smartdublin.ie/dublinbikes-api/bikes/dublin_bikes/current/stations.geojson" target="_blank" rel="noopener">Current station feed ↗</a><a href="https://docs.google.com/spreadsheets/d/16_b0PYkYEKXp2NC_4J-c8pPQKz0Bth6n8BjEj1XvxCk/edit" target="_blank" rel="noopener">Hypothetical controls Sheet ↗</a></div></section>
   </main>
-  <footer><div class="container footer-inner"><span>Dublinbikes Shift Planner · Big Data &amp; AI final project</span><span>Dispatcher review required before action</span></div></footer>
+  <footer><div class="container footer-inner"><span>Dublinbikes Shift Planner · Big Data &amp; AI final project</span><span>Public-data study · Dispatcher review required before action</span></div></footer>
 </body>
 </html>
