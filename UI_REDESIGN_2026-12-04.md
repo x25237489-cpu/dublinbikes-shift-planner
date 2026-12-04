@@ -1,0 +1,25 @@
+# Planner UI redesign — 4 December 2026
+
+## Purpose
+
+Give the live Dublinbikes shift planner a clear visual identity while keeping the operational decision, evidence, and limitations easy to find.
+
+## Changes
+
+- Added a purpose-generated, illustrative Dublin cycling hero. It is labelled on the page so it cannot be mistaken for an archival photograph or evidence. The compressed JPEG is 316 KB.
+- Used a navy, teal, mint, and warm amber palette drawn from the hero. The dark overlay keeps the heading and actions readable across screen sizes.
+- Put the decision question and direct planner action in the opening screen. A three-step band explains how current readings, historical rules, and dispatcher review fit together.
+- Applied the same typography, colours, spacing, focus states, and card styling across the planner, checked result, station details, evidence, and method sections.
+- Added mobile layouts for the navigation, hero actions, workflow, question form, result cards, and evidence sections. The station table keeps horizontal scrolling so column values remain legible.
+- Left the checked decision logic, API calls, live/simulated labels, uncertainty statements, and source links intact.
+
+## Verification
+
+- Reviewed local desktop at 1440 × 1000 and a true 390 CSS-pixel mobile viewport. The mobile opening and question form fit without page-level horizontal overflow.
+- Confirmed root files and `site/docs` deployment files match, and all referenced site assets exist.
+- GitHub Pages deployment completed successfully for commit `a61607f6a4f3b9ed932dfa0bf18b527ad9298be5`.
+- Captured the public URL and confirmed it serves the new stylesheet and image. The published desktop screenshot shows the banner and workflow band rendering correctly.
+
+## Presentation note
+
+The hero is a visual illustration. Analysis claims continue to come from the cited Smart Dublin data and the checked planner output.
